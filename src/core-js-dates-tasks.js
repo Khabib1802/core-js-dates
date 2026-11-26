@@ -200,8 +200,20 @@ function getCountWeekendsInMonth(month, year) {
  * Date(2024, 0, 31) => 5
  * Date(2024, 1, 23) => 8
  */
-function getWeekNumberByDate(/* date */) {
-  throw new Error('Not implemented');
+function getWeekNumberByDate(date) {
+  const MS_IN_DAY = 86400000;
+
+  const temp = new Date(
+    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())
+  );
+
+  const dayNum = temp.getUTCDay() || 7;
+  temp.setUTCDate(temp.getUTCDate() + 4 - dayNum);
+
+  const yearStart = new Date(Date.UTC(temp.getUTCFullYear(), 0, 1));
+  const weekNumber = Math.ceil(((temp - yearStart) / MS_IN_DAY + 1) / 7);
+
+  return weekNumber;
 }
 
 /**
@@ -215,8 +227,20 @@ function getWeekNumberByDate(/* date */) {
  * Date(2024, 0, 13) => Date(2024, 8, 13)
  * Date(2023, 1, 1) => Date(2023, 9, 13)
  */
-function getNextFridayThe13th(/* date */) {
-  throw new Error('Not implemented');
+function getNextFridayThe13th(date) {
+  const current = new Date(date.getTime());
+
+  if (current.getDate() >= 13) {
+    current.setMonth(current.getMonth() + 1);
+  }
+
+  current.setDate(13);
+
+  while (current.getDay() !== 5) {
+    current.setMonth(current.getMonth() + 1);
+  }
+
+  return current;
 }
 
 /**
